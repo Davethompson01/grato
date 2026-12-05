@@ -7,6 +7,7 @@
       "/Users/user/Documents/grato/internals/analyzer/analyzer.go",
       "/Users/user/Documents/grato/internals/analyzer/calls.go",
       "/Users/user/Documents/grato/internals/analyzer/functions.go",
+      "/Users/user/Documents/grato/internals/analyzer/graph.go",
       "/Users/user/Documents/grato/internals/analyzer/import.go",
       "/Users/user/Documents/grato/internals/analyzer/interface.go",
       "/Users/user/Documents/grato/internals/analyzer/struct.go",
@@ -20,10 +21,10 @@
       "/Users/user/Documents/grato/parser/ast.go",
       "/Users/user/Documents/grato/parser/parser.go"
     ],
-    "count": 17
+    "count": 18
   },
   "parsing": {
-    "parsed": 17,
+    "parsed": 18,
     "failed": 0,
     "parse_errors": []
   },
@@ -34,10 +35,10 @@
         "import_path": "github.com/Davethompson01/grato.git/internals/output",
         "directory": "/Users/user/Documents/grato/internals/output",
         "imports": [
-          "os",
           "path/filepath",
           "encoding/json",
-          "fmt"
+          "fmt",
+          "os"
         ],
         "declarations": [
           {
@@ -50,53 +51,105 @@
         "type_errors": []
       },
       {
+        "name": "models",
+        "import_path": "github.com/Davethompson01/grato.git/internals/models",
+        "directory": "/Users/user/Documents/grato/internals/models",
+        "imports": [],
+        "declarations": [
+          {
+            "name": "Edge",
+            "kind": "struct",
+            "position": "/Users/user/Documents/grato/internals/models/edges.go:3:6",
+            "type": "github.com/Davethompson01/grato.git/internals/models.Edge"
+          },
+          {
+            "name": "Node",
+            "kind": "struct",
+            "position": "/Users/user/Documents/grato/internals/models/node.go:3:6",
+            "type": "github.com/Davethompson01/grato.git/internals/models.Node"
+          }
+        ],
+        "type_errors": []
+      },
+      {
         "name": "analyzer",
         "import_path": "github.com/Davethompson01/grato.git/internals/analyzer",
         "directory": "/Users/user/Documents/grato/internals/analyzer",
         "imports": [
-          "go/token",
-          "go/types",
           "golang.org/x/tools/go/packages",
           "path/filepath",
           "fmt",
-          "go/ast"
+          "github.com/Davethompson01/grato.git/internals/models",
+          "go/ast",
+          "go/token",
+          "go/types"
         ],
         "declarations": [
           {
             "name": "Declaration",
             "kind": "struct",
-            "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:13:6",
+            "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:14:6",
             "type": "github.com/Davethompson01/grato.git/internals/analyzer.Declaration"
           },
           {
             "name": "PackageResult",
             "kind": "struct",
-            "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:20:6",
+            "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:21:6",
             "type": "github.com/Davethompson01/grato.git/internals/analyzer.PackageResult"
           },
           {
             "name": "Result",
             "kind": "struct",
-            "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:29:6",
+            "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:30:6",
             "type": "github.com/Davethompson01/grato.git/internals/analyzer.Result"
           },
           {
             "name": "Analyze",
             "kind": "function",
-            "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:33:1",
+            "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:36:1",
             "type": "func(root string) (*github.com/Davethompson01/grato.git/internals/analyzer.Result, error)"
           },
           {
             "name": "extractDeclarations",
             "kind": "function",
-            "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:95:1",
+            "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:135:1",
             "type": "func(fset *go/token.FileSet, file *go/ast.File, info *go/types.Info, result *github.com/Davethompson01/grato.git/internals/analyzer.PackageResult)"
+          },
+          {
+            "name": "buildNodes",
+            "kind": "function",
+            "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:13:1",
+            "type": "func(pkgs []*golang.org/x/tools/go/packages.Package) []github.com/Davethompson01/grato.git/internals/models.Node"
           },
           {
             "name": "objectType",
             "kind": "function",
-            "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:169:1",
+            "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:97:1",
             "type": "func(info *go/types.Info, name *go/ast.Ident) string"
+          },
+          {
+            "name": "buildCallEdges",
+            "kind": "function",
+            "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:112:1",
+            "type": "func(pkgs []*golang.org/x/tools/go/packages.Package, nodes []github.com/Davethompson01/grato.git/internals/models.Node) []github.com/Davethompson01/grato.git/internals/models.Edge"
+          },
+          {
+            "name": "calledFunction",
+            "kind": "function",
+            "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:213:1",
+            "type": "func(expr go/ast.Expr, info *go/types.Info) *go/types.Func"
+          },
+          {
+            "name": "buildImportEdges",
+            "kind": "function",
+            "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:251:1",
+            "type": "func(pkgs []*golang.org/x/tools/go/packages.Package) []github.com/Davethompson01/grato.git/internals/models.Edge"
+          },
+          {
+            "name": "buildTypeEdges",
+            "kind": "function",
+            "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:304:1",
+            "type": "func(pkgs []*golang.org/x/tools/go/packages.Package, nodes []github.com/Davethompson01/grato.git/internals/models.Node) []github.com/Davethompson01/grato.git/internals/models.Edge"
           }
         ],
         "type_errors": []
@@ -106,11 +159,11 @@
         "import_path": "github.com/Davethompson01/grato.git/internals/scanner",
         "directory": "/Users/user/Documents/grato/internals/scanner",
         "imports": [
+          "os",
           "path/filepath",
           "strings",
           "fmt",
-          "io/fs",
-          "os"
+          "io/fs"
         ],
         "declarations": [
           {
@@ -133,9 +186,9 @@
         "import_path": "github.com/Davethompson01/grato.git/parser",
         "directory": "/Users/user/Documents/grato/parser",
         "imports": [
-          "go/parser",
           "go/token",
-          "go/ast"
+          "go/ast",
+          "go/parser"
         ],
         "declarations": [
           {
@@ -227,11 +280,11 @@
         "import_path": "github.com/Davethompson01/grato.git/cmd/api",
         "directory": "/Users/user/Documents/grato/cmd/api",
         "imports": [
+          "context",
+          "fmt",
           "github.com/Davethompson01/grato.git/internals/output",
           "github.com/Davethompson01/grato.git/internals/worker",
-          "os",
-          "context",
-          "fmt"
+          "os"
         ],
         "declarations": [
           {
@@ -250,14 +303,858 @@
         "imports": [],
         "declarations": [],
         "type_errors": []
+      }
+    ],
+    "nodes": [
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/output:7319749",
+        "name": "WriteJSON",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/output/json.go",
+        "package": "github.com/Davethompson01/grato.git/internals/output",
+        "position": "/Users/user/Documents/grato/internals/output/json.go:10:6",
+        "type": "func(root string, data any) (string, error)"
       },
       {
+        "id": "github.com/Davethompson01/grato.git/internals/models:445918",
+        "name": "Edge",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/models/edges.go",
+        "package": "github.com/Davethompson01/grato.git/internals/models",
+        "position": "/Users/user/Documents/grato/internals/models/edges.go:3:6",
+        "type": "github.com/Davethompson01/grato.git/internals/models.Edge"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/models:446095",
+        "name": "Node",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/models/node.go",
+        "package": "github.com/Davethompson01/grato.git/internals/models",
+        "position": "/Users/user/Documents/grato/internals/models/node.go:3:6",
+        "type": "github.com/Davethompson01/grato.git/internals/models.Node"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8849371",
+        "name": "Declaration",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/analyzer/analyzer.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:14:6",
+        "type": "github.com/Davethompson01/grato.git/internals/analyzer.Declaration"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8849538",
+        "name": "PackageResult",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/analyzer/analyzer.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:21:6",
+        "type": "github.com/Davethompson01/grato.git/internals/analyzer.PackageResult"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8849851",
+        "name": "Result",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/analyzer/analyzer.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:30:6",
+        "type": "github.com/Davethompson01/grato.git/internals/analyzer.Result"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8850001",
+        "name": "Analyze",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/analyzer.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:36:6",
+        "type": "func(root string) (*github.com/Davethompson01/grato.git/internals/analyzer.Result, error)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8851927",
+        "name": "extractDeclarations",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/analyzer.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:135:6",
+        "type": "func(fset *go/token.FileSet, file *go/ast.File, info *go/types.Info, result *github.com/Davethompson01/grato.git/internals/analyzer.PackageResult)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8841975",
+        "name": "buildNodes",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/graph.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:13:6",
+        "type": "func(pkgs []*golang.org/x/tools/go/packages.Package) []github.com/Davethompson01/grato.git/internals/models.Node"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8844008",
+        "name": "objectType",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/graph.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:97:6",
+        "type": "func(info *go/types.Info, name *go/ast.Ident) string"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8844262",
+        "name": "buildCallEdges",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/graph.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:112:6",
+        "type": "func(pkgs []*golang.org/x/tools/go/packages.Package, nodes []github.com/Davethompson01/grato.git/internals/models.Node) []github.com/Davethompson01/grato.git/internals/models.Edge"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8845902",
+        "name": "calledFunction",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/graph.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:213:6",
+        "type": "func(expr go/ast.Expr, info *go/types.Info) *go/types.Func"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8846598",
+        "name": "buildImportEdges",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/graph.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:251:6",
+        "type": "func(pkgs []*golang.org/x/tools/go/packages.Package) []github.com/Davethompson01/grato.git/internals/models.Edge"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8847475",
+        "name": "buildTypeEdges",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/graph.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:304:6",
+        "type": "func(pkgs []*golang.org/x/tools/go/packages.Package, nodes []github.com/Davethompson01/grato.git/internals/models.Node) []github.com/Davethompson01/grato.git/internals/models.Edge"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/scanner:5869510",
+        "name": "Result",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/scanner/scanner.go",
+        "package": "github.com/Davethompson01/grato.git/internals/scanner",
+        "position": "/Users/user/Documents/grato/internals/scanner/scanner.go:11:6",
+        "type": "github.com/Davethompson01/grato.git/internals/scanner.Result"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/scanner:5869626",
+        "name": "Scan",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/scanner/scanner.go",
+        "package": "github.com/Davethompson01/grato.git/internals/scanner",
+        "position": "/Users/user/Documents/grato/internals/scanner/scanner.go:17:6",
+        "type": "func(root string) (*github.com/Davethompson01/grato.git/internals/scanner.Result, error)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/parser:7649820",
+        "name": "ParsedFile",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/parser/parser.go",
+        "package": "github.com/Davethompson01/grato.git/parser",
+        "position": "/Users/user/Documents/grato/parser/parser.go:9:6",
+        "type": "github.com/Davethompson01/grato.git/parser.ParsedFile"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/parser:7649877",
+        "name": "Result",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/parser/parser.go",
+        "package": "github.com/Davethompson01/grato.git/parser",
+        "position": "/Users/user/Documents/grato/parser/parser.go:14:6",
+        "type": "github.com/Davethompson01/grato.git/parser.Result"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/parser:7650074",
+        "name": "Parse",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/parser/parser.go",
+        "package": "github.com/Davethompson01/grato.git/parser",
+        "position": "/Users/user/Documents/grato/parser/parser.go:21:6",
+        "type": "func(files []string) (*github.com/Davethompson01/grato.git/parser.Result, error)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8853852",
+        "name": "Job",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:12:6",
+        "type": "github.com/Davethompson01/grato.git/internals/worker.Job"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8853927",
+        "name": "JobResult",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:17:6",
+        "type": "github.com/Davethompson01/grato.git/internals/worker.JobResult"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8853984",
+        "name": "Result",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:22:6",
+        "type": "github.com/Davethompson01/grato.git/internals/worker.Result"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854150",
+        "name": "Worker",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:28:6",
+        "type": "github.com/Davethompson01/grato.git/internals/worker.Worker"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854189",
+        "name": "New",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:32:6",
+        "type": "func() *github.com/Davethompson01/grato.git/internals/worker.Worker"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854273",
+        "name": "Start",
+        "kind": "method",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:38:18",
+        "type": "func(ctx context.Context)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854612",
+        "name": "Submit",
+        "kind": "method",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:61:18",
+        "type": "func(ctx context.Context, repositoryPath string) (*github.com/Davethompson01/grato.git/internals/worker.Result, error)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8855012",
+        "name": "process",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:87:6",
+        "type": "func(root string) (*github.com/Davethompson01/grato.git/internals/worker.Result, error)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/cmd/api:8855678",
+        "name": "main",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/cmd/api/main.go",
+        "package": "github.com/Davethompson01/grato.git/cmd/api",
+        "position": "/Users/user/Documents/grato/cmd/api/main.go:12:6",
+        "type": "func()"
+      },
+      {
+        "id": "package:github.com/Davethompson01/grato.git/internals/output",
+        "name": "output",
+        "kind": "package",
+        "file": "",
+        "package": "github.com/Davethompson01/grato.git/internals/output"
+      },
+      {
+        "id": "package:github.com/Davethompson01/grato.git/internals/models",
         "name": "models",
-        "import_path": "github.com/Davethompson01/grato.git/internals/models",
-        "directory": "/Users/user/Documents/grato/internals/models",
-        "imports": [],
-        "declarations": [],
-        "type_errors": []
+        "kind": "package",
+        "file": "",
+        "package": "github.com/Davethompson01/grato.git/internals/models"
+      },
+      {
+        "id": "package:github.com/Davethompson01/grato.git/internals/analyzer",
+        "name": "analyzer",
+        "kind": "package",
+        "file": "",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer"
+      },
+      {
+        "id": "package:github.com/Davethompson01/grato.git/internals/scanner",
+        "name": "scanner",
+        "kind": "package",
+        "file": "",
+        "package": "github.com/Davethompson01/grato.git/internals/scanner"
+      },
+      {
+        "id": "package:github.com/Davethompson01/grato.git/parser",
+        "name": "parser",
+        "kind": "package",
+        "file": "",
+        "package": "github.com/Davethompson01/grato.git/parser"
+      },
+      {
+        "id": "package:github.com/Davethompson01/grato.git/internals/worker",
+        "name": "worker",
+        "kind": "package",
+        "file": "",
+        "package": "github.com/Davethompson01/grato.git/internals/worker"
+      },
+      {
+        "id": "package:github.com/Davethompson01/grato.git/cmd/api",
+        "name": "main",
+        "kind": "package",
+        "file": "",
+        "package": "github.com/Davethompson01/grato.git/cmd/api"
+      },
+      {
+        "id": "package:github.com/Davethompson01/grato.git/cmd/github",
+        "name": "github",
+        "kind": "package",
+        "file": "",
+        "package": "github.com/Davethompson01/grato.git/cmd/github"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/output:7319749",
+        "name": "WriteJSON",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/output/json.go",
+        "package": "github.com/Davethompson01/grato.git/internals/output",
+        "position": "/Users/user/Documents/grato/internals/output/json.go:10:6",
+        "type": "func(root string, data any) (string, error)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/models:445918",
+        "name": "Edge",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/models/edges.go",
+        "package": "github.com/Davethompson01/grato.git/internals/models",
+        "position": "/Users/user/Documents/grato/internals/models/edges.go:3:6",
+        "type": "github.com/Davethompson01/grato.git/internals/models.Edge"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/models:446095",
+        "name": "Node",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/models/node.go",
+        "package": "github.com/Davethompson01/grato.git/internals/models",
+        "position": "/Users/user/Documents/grato/internals/models/node.go:3:6",
+        "type": "github.com/Davethompson01/grato.git/internals/models.Node"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8849371",
+        "name": "Declaration",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/analyzer/analyzer.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:14:6",
+        "type": "github.com/Davethompson01/grato.git/internals/analyzer.Declaration"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8849538",
+        "name": "PackageResult",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/analyzer/analyzer.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:21:6",
+        "type": "github.com/Davethompson01/grato.git/internals/analyzer.PackageResult"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8849851",
+        "name": "Result",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/analyzer/analyzer.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:30:6",
+        "type": "github.com/Davethompson01/grato.git/internals/analyzer.Result"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8850001",
+        "name": "Analyze",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/analyzer.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:36:6",
+        "type": "func(root string) (*github.com/Davethompson01/grato.git/internals/analyzer.Result, error)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8851927",
+        "name": "extractDeclarations",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/analyzer.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/analyzer.go:135:6",
+        "type": "func(fset *go/token.FileSet, file *go/ast.File, info *go/types.Info, result *github.com/Davethompson01/grato.git/internals/analyzer.PackageResult)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8841975",
+        "name": "buildNodes",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/graph.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:13:6",
+        "type": "func(pkgs []*golang.org/x/tools/go/packages.Package) []github.com/Davethompson01/grato.git/internals/models.Node"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8844008",
+        "name": "objectType",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/graph.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:97:6",
+        "type": "func(info *go/types.Info, name *go/ast.Ident) string"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8844262",
+        "name": "buildCallEdges",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/graph.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:112:6",
+        "type": "func(pkgs []*golang.org/x/tools/go/packages.Package, nodes []github.com/Davethompson01/grato.git/internals/models.Node) []github.com/Davethompson01/grato.git/internals/models.Edge"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8845902",
+        "name": "calledFunction",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/graph.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:213:6",
+        "type": "func(expr go/ast.Expr, info *go/types.Info) *go/types.Func"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8846598",
+        "name": "buildImportEdges",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/graph.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:251:6",
+        "type": "func(pkgs []*golang.org/x/tools/go/packages.Package) []github.com/Davethompson01/grato.git/internals/models.Edge"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8847475",
+        "name": "buildTypeEdges",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/analyzer/graph.go",
+        "package": "github.com/Davethompson01/grato.git/internals/analyzer",
+        "position": "/Users/user/Documents/grato/internals/analyzer/graph.go:304:6",
+        "type": "func(pkgs []*golang.org/x/tools/go/packages.Package, nodes []github.com/Davethompson01/grato.git/internals/models.Node) []github.com/Davethompson01/grato.git/internals/models.Edge"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/scanner:5869510",
+        "name": "Result",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/scanner/scanner.go",
+        "package": "github.com/Davethompson01/grato.git/internals/scanner",
+        "position": "/Users/user/Documents/grato/internals/scanner/scanner.go:11:6",
+        "type": "github.com/Davethompson01/grato.git/internals/scanner.Result"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/scanner:5869626",
+        "name": "Scan",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/scanner/scanner.go",
+        "package": "github.com/Davethompson01/grato.git/internals/scanner",
+        "position": "/Users/user/Documents/grato/internals/scanner/scanner.go:17:6",
+        "type": "func(root string) (*github.com/Davethompson01/grato.git/internals/scanner.Result, error)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/parser:7649820",
+        "name": "ParsedFile",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/parser/parser.go",
+        "package": "github.com/Davethompson01/grato.git/parser",
+        "position": "/Users/user/Documents/grato/parser/parser.go:9:6",
+        "type": "github.com/Davethompson01/grato.git/parser.ParsedFile"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/parser:7649877",
+        "name": "Result",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/parser/parser.go",
+        "package": "github.com/Davethompson01/grato.git/parser",
+        "position": "/Users/user/Documents/grato/parser/parser.go:14:6",
+        "type": "github.com/Davethompson01/grato.git/parser.Result"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/parser:7650074",
+        "name": "Parse",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/parser/parser.go",
+        "package": "github.com/Davethompson01/grato.git/parser",
+        "position": "/Users/user/Documents/grato/parser/parser.go:21:6",
+        "type": "func(files []string) (*github.com/Davethompson01/grato.git/parser.Result, error)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8853852",
+        "name": "Job",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:12:6",
+        "type": "github.com/Davethompson01/grato.git/internals/worker.Job"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8853927",
+        "name": "JobResult",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:17:6",
+        "type": "github.com/Davethompson01/grato.git/internals/worker.JobResult"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8853984",
+        "name": "Result",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:22:6",
+        "type": "github.com/Davethompson01/grato.git/internals/worker.Result"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854150",
+        "name": "Worker",
+        "kind": "struct",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:28:6",
+        "type": "github.com/Davethompson01/grato.git/internals/worker.Worker"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854189",
+        "name": "New",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:32:6",
+        "type": "func() *github.com/Davethompson01/grato.git/internals/worker.Worker"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854273",
+        "name": "Start",
+        "kind": "method",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:38:18",
+        "type": "func(ctx context.Context)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854612",
+        "name": "Submit",
+        "kind": "method",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:61:18",
+        "type": "func(ctx context.Context, repositoryPath string) (*github.com/Davethompson01/grato.git/internals/worker.Result, error)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8855012",
+        "name": "process",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/internals/worker/worker.go",
+        "package": "github.com/Davethompson01/grato.git/internals/worker",
+        "position": "/Users/user/Documents/grato/internals/worker/worker.go:87:6",
+        "type": "func(root string) (*github.com/Davethompson01/grato.git/internals/worker.Result, error)"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/cmd/api:8855678",
+        "name": "main",
+        "kind": "function",
+        "file": "/Users/user/Documents/grato/cmd/api/main.go",
+        "package": "github.com/Davethompson01/grato.git/cmd/api",
+        "position": "/Users/user/Documents/grato/cmd/api/main.go:12:6",
+        "type": "func()"
+      }
+    ],
+    "edges": [
+      {
+        "id": "package:github.com/Davethompson01/grato.git/internals/analyzer-\u003epackage:github.com/Davethompson01/grato.git/internals/models:imports",
+        "from": "package:github.com/Davethompson01/grato.git/internals/analyzer",
+        "to": "package:github.com/Davethompson01/grato.git/internals/models",
+        "kind": "imports"
+      },
+      {
+        "id": "package:github.com/Davethompson01/grato.git/internals/worker-\u003epackage:github.com/Davethompson01/grato.git/internals/analyzer:imports",
+        "from": "package:github.com/Davethompson01/grato.git/internals/worker",
+        "to": "package:github.com/Davethompson01/grato.git/internals/analyzer",
+        "kind": "imports"
+      },
+      {
+        "id": "package:github.com/Davethompson01/grato.git/internals/worker-\u003epackage:github.com/Davethompson01/grato.git/internals/scanner:imports",
+        "from": "package:github.com/Davethompson01/grato.git/internals/worker",
+        "to": "package:github.com/Davethompson01/grato.git/internals/scanner",
+        "kind": "imports"
+      },
+      {
+        "id": "package:github.com/Davethompson01/grato.git/internals/worker-\u003epackage:github.com/Davethompson01/grato.git/parser:imports",
+        "from": "package:github.com/Davethompson01/grato.git/internals/worker",
+        "to": "package:github.com/Davethompson01/grato.git/parser",
+        "kind": "imports"
+      },
+      {
+        "id": "package:github.com/Davethompson01/grato.git/cmd/api-\u003epackage:github.com/Davethompson01/grato.git/internals/output:imports",
+        "from": "package:github.com/Davethompson01/grato.git/cmd/api",
+        "to": "package:github.com/Davethompson01/grato.git/internals/output",
+        "kind": "imports"
+      },
+      {
+        "id": "package:github.com/Davethompson01/grato.git/cmd/api-\u003epackage:github.com/Davethompson01/grato.git/internals/worker:imports",
+        "from": "package:github.com/Davethompson01/grato.git/cmd/api",
+        "to": "package:github.com/Davethompson01/grato.git/internals/worker",
+        "kind": "imports"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8850001-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8841975:calls",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8850001",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8841975",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8850001-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8851927:calls",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8850001",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8851927",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8850001-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8846598:calls",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8850001",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8846598",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8850001-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8844262:calls",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8850001",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8844262",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8850001-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8847475:calls",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8850001",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8847475",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8851927-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8844008:calls",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8851927",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8844008",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8841975-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8844008:calls",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8841975",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8844008",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8844262-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8845902:calls",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8844262",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8845902",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8845902-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8845902:calls",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8845902",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8845902",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854273-\u003egithub.com/Davethompson01/grato.git/internals/worker:8855012:calls",
+        "from": "github.com/Davethompson01/grato.git/internals/worker:8854273",
+        "to": "github.com/Davethompson01/grato.git/internals/worker:8855012",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8855012-\u003egithub.com/Davethompson01/grato.git/internals/scanner:5869626:calls",
+        "from": "github.com/Davethompson01/grato.git/internals/worker:8855012",
+        "to": "github.com/Davethompson01/grato.git/internals/scanner:5869626",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8855012-\u003egithub.com/Davethompson01/grato.git/parser:7650074:calls",
+        "from": "github.com/Davethompson01/grato.git/internals/worker:8855012",
+        "to": "github.com/Davethompson01/grato.git/parser:7650074",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8855012-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8850001:calls",
+        "from": "github.com/Davethompson01/grato.git/internals/worker:8855012",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8850001",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/cmd/api:8855678-\u003egithub.com/Davethompson01/grato.git/internals/worker:8854189:calls",
+        "from": "github.com/Davethompson01/grato.git/cmd/api:8855678",
+        "to": "github.com/Davethompson01/grato.git/internals/worker:8854189",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/cmd/api:8855678-\u003egithub.com/Davethompson01/grato.git/internals/worker:8854273:calls",
+        "from": "github.com/Davethompson01/grato.git/cmd/api:8855678",
+        "to": "github.com/Davethompson01/grato.git/internals/worker:8854273",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/cmd/api:8855678-\u003egithub.com/Davethompson01/grato.git/internals/worker:8854612:calls",
+        "from": "github.com/Davethompson01/grato.git/cmd/api:8855678",
+        "to": "github.com/Davethompson01/grato.git/internals/worker:8854612",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/cmd/api:8855678-\u003egithub.com/Davethompson01/grato.git/internals/output:7319749:calls",
+        "from": "github.com/Davethompson01/grato.git/cmd/api:8855678",
+        "to": "github.com/Davethompson01/grato.git/internals/output:7319749",
+        "kind": "calls"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8850001-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8849851:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8850001",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8849851",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8850001-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8849538:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8850001",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8849538",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8850001-\u003egithub.com/Davethompson01/grato.git/internals/models:446095:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8850001",
+        "to": "github.com/Davethompson01/grato.git/internals/models:446095",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8850001-\u003egithub.com/Davethompson01/grato.git/internals/models:445918:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8850001",
+        "to": "github.com/Davethompson01/grato.git/internals/models:445918",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8850001-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8849371:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8850001",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8849371",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8851927-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8849538:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8851927",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8849538",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8851927-\u003egithub.com/Davethompson01/grato.git/internals/analyzer:8849371:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8851927",
+        "to": "github.com/Davethompson01/grato.git/internals/analyzer:8849371",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8841975-\u003egithub.com/Davethompson01/grato.git/internals/models:446095:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8841975",
+        "to": "github.com/Davethompson01/grato.git/internals/models:446095",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8844262-\u003egithub.com/Davethompson01/grato.git/internals/models:446095:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8844262",
+        "to": "github.com/Davethompson01/grato.git/internals/models:446095",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8844262-\u003egithub.com/Davethompson01/grato.git/internals/models:445918:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8844262",
+        "to": "github.com/Davethompson01/grato.git/internals/models:445918",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8846598-\u003egithub.com/Davethompson01/grato.git/internals/models:445918:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8846598",
+        "to": "github.com/Davethompson01/grato.git/internals/models:445918",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8847475-\u003egithub.com/Davethompson01/grato.git/internals/models:446095:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8847475",
+        "to": "github.com/Davethompson01/grato.git/internals/models:446095",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/analyzer:8847475-\u003egithub.com/Davethompson01/grato.git/internals/models:445918:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/analyzer:8847475",
+        "to": "github.com/Davethompson01/grato.git/internals/models:445918",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/scanner:5869626-\u003egithub.com/Davethompson01/grato.git/internals/scanner:5869510:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/scanner:5869626",
+        "to": "github.com/Davethompson01/grato.git/internals/scanner:5869510",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/parser:7650074-\u003egithub.com/Davethompson01/grato.git/parser:7649877:uses",
+        "from": "github.com/Davethompson01/grato.git/parser:7650074",
+        "to": "github.com/Davethompson01/grato.git/parser:7649877",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/parser:7650074-\u003egithub.com/Davethompson01/grato.git/parser:7649820:uses",
+        "from": "github.com/Davethompson01/grato.git/parser:7650074",
+        "to": "github.com/Davethompson01/grato.git/parser:7649820",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854189-\u003egithub.com/Davethompson01/grato.git/internals/worker:8854150:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/worker:8854189",
+        "to": "github.com/Davethompson01/grato.git/internals/worker:8854150",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854189-\u003egithub.com/Davethompson01/grato.git/internals/worker:8853852:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/worker:8854189",
+        "to": "github.com/Davethompson01/grato.git/internals/worker:8853852",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854273-\u003egithub.com/Davethompson01/grato.git/internals/worker:8854150:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/worker:8854273",
+        "to": "github.com/Davethompson01/grato.git/internals/worker:8854150",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854273-\u003egithub.com/Davethompson01/grato.git/internals/worker:8853927:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/worker:8854273",
+        "to": "github.com/Davethompson01/grato.git/internals/worker:8853927",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854612-\u003egithub.com/Davethompson01/grato.git/internals/worker:8854150:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/worker:8854612",
+        "to": "github.com/Davethompson01/grato.git/internals/worker:8854150",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854612-\u003egithub.com/Davethompson01/grato.git/internals/worker:8853984:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/worker:8854612",
+        "to": "github.com/Davethompson01/grato.git/internals/worker:8853984",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854612-\u003egithub.com/Davethompson01/grato.git/internals/worker:8853927:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/worker:8854612",
+        "to": "github.com/Davethompson01/grato.git/internals/worker:8853927",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8854612-\u003egithub.com/Davethompson01/grato.git/internals/worker:8853852:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/worker:8854612",
+        "to": "github.com/Davethompson01/grato.git/internals/worker:8853852",
+        "kind": "uses"
+      },
+      {
+        "id": "github.com/Davethompson01/grato.git/internals/worker:8855012-\u003egithub.com/Davethompson01/grato.git/internals/worker:8853984:uses",
+        "from": "github.com/Davethompson01/grato.git/internals/worker:8855012",
+        "to": "github.com/Davethompson01/grato.git/internals/worker:8853984",
+        "kind": "uses"
       }
     ]
   }

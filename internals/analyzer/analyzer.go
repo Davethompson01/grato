@@ -7,6 +7,7 @@ import (
 	"go/types"
 	"path/filepath"
 
+	"github.com/Davethompson01/grato.git/internals/models"
 	"golang.org/x/tools/go/packages"
 )
 
@@ -28,6 +29,8 @@ type PackageResult struct {
 
 type Result struct {
 	Packages []PackageResult `json:"packages"`
+	Nodes    []models.Node   `json:"nodes"`
+	Edges    []models.Edge   `json:"edges"`
 }
 
 func Analyze(root string) (*Result, error) {
@@ -51,8 +54,14 @@ func Analyze(root string) (*Result, error) {
 
 	result := &Result{
 		Packages: []PackageResult{},
+		Nodes:    []models.Node{},
+		Edges:    []models.Edge{},
 	}
 
+	result.Nodes = append(
+		result.Nodes,
+		buildNodes(pkgs)...,
+	)
 	for _, pkg := range pkgs {
 		item := PackageResult{
 			Name:         pkg.Name,
@@ -61,6 +70,12 @@ func Analyze(root string) (*Result, error) {
 			Declarations: []Declaration{},
 			TypeErrors:   []string{},
 		}
+		result.Nodes = append(result.Nodes, models.Node{
+			ID:      "package:" + pkg.PkgPath,
+			Name:    pkg.Name,
+			Kind:    "package",
+			Package: pkg.PkgPath,
+		})
 
 		if len(pkg.GoFiles) > 0 {
 			item.Directory = filepath.Dir(pkg.GoFiles[0])
@@ -88,6 +103,31 @@ func Analyze(root string) (*Result, error) {
 
 		result.Packages = append(result.Packages, item)
 	}
+
+	// Function call relationships.
+
+	// result.Nodes = append(
+	// 	result.Nodes,
+	// 	buildNodes(pkgs)...,
+	// )
+
+	// Package dependencies.
+	result.Edges = append(
+		result.Edges,
+		buildImportEdges(pkgs)...,
+	)
+
+	// Function dependencies.
+	result.Edges = append(
+		result.Edges,
+		buildCallEdges(pkgs, result.Nodes)...,
+	)
+
+	// Type dependencies.
+	result.Edges = append(
+		result.Edges,
+		buildTypeEdges(pkgs, result.Nodes)...,
+	)
 
 	return result, nil
 }
@@ -166,15 +206,15 @@ func extractDeclarations(
 	}
 }
 
-func objectType(info *types.Info, name *ast.Ident) string {
-	if info == nil {
-		return ""
-	}
+// func objectType(info *types.Info, name *ast.Ident) string {
+// 	if info == nil {
+// 		return ""
+// 	}
 
-	object := info.Defs[name]
-	if object == nil {
-		return ""
-	}
+// 	object := info.Defs[name]
+// 	if object == nil {
+// 		return ""
+// 	}
 
-	return object.Type().String()
-}
+// 	return object.Type().String()
+// }
